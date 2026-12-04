@@ -888,7 +888,7 @@ gcv.addEventListener('pointerdown',()=>{if(st==='map')endMap()});$('gskip').oncl
 function hideAll(){['menu','end','pausec','intro','quiz','shop'].forEach(i=>$(i).hidden=true)}
 function showIntro(){st='intro';hideAll();$('shopB').textContent='Butikk · '+wallet+' brød';$('inN').textContent='Runde '+(round+1)+' av '+NR;$('inT').textContent=TH.name;$('inR').textContent=TH.ref;$('inD').textContent=TH.text;$('go').textContent=round?'Gå videre':'Start runde 1';$('intro').classList.toggle('low',!gcv.hidden);$('intro').hidden=false;$('go').focus();hudS=''}
 function beginRound(){musPlay(round);hideAll();gcv.hidden=true;$('gcap').textContent='';st='play';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();snd(660,.12,'triangle',.06)}
-function startGame(){newGame();fade=0;fadeTo=0;onFade=null;playMap(0)}
+function startGame(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'start-vandring',title:'Start vandringen',event:true});newGame();fade=0;fadeTo=0;onFade=null;playMap(0)}
 function togglePause(){if(st==='play'){st='pause';musDuck(.25);$('pausec').hidden=false;$('resume').focus()}else if(st==='pause'){st='play';musDuck(1);$('pausec').hidden=true}}
 function gameOver(won){st='end';musStop();gcv.hidden=true;$('gskip').hidden=true;$('gcap').textContent='';fadeTo=0;const sc=score();if(sc>best){best=sc;try{localStorage.setItem('ml-best',best)}catch(e){}}
   if(!won)snd(160,.6,'sawtooth',.1,40);else chord([523,659,784,1047,1319],.6);
@@ -921,4 +921,5 @@ renderTop($('top1'),-1);
 newGame();requestAnimationFrame(frame);
 }
 </script>
+<script data-goatcounter="https://enrique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
